@@ -4,7 +4,7 @@
 
 Mod Translations is a client mod for Planetary Annihilation: TITANS that lets other mods
 ship their own translation files and have the game's stock `loc()` show them. It ships one
-plain JS file loaded by the game's embedded Chrome 40 from `global_mod_list` — no build
+plain JS file loaded by the game's embedded Chromium 150 (CEF) from `global_mod_list` — no build
 step, only lint.
 
 The base game install (a `media` folder under Steam's `.../Planetary Annihilation
@@ -31,12 +31,13 @@ The facts that shape the code:
 
 ## Constraints
 
-Shipped `ui/**` must be ES5 / Chrome 40 safe: no `let`, arrow functions, template
-literals or `class`. A parse error takes out the whole script, not the line.
-`eslint.config.mjs` is the whitelist and is exhaustive — no entry means no. lodash is
-3.9.3, so v4 names are absent.
+Shipped `ui/**` runs in PA's CEF (Chromium 150): ES2026 and nothing later, which
+`eslint.config.mjs` enforces. A top-level `let`, `const` or `class` is banned, because
+every script in a scene shares one global scope and a name another script also
+declares is a SyntaxError. A parse error takes out the whole script, not the line.
+lodash is 3.9.3, so v4 names are absent.
 
-The `eslint-plugin-lodash` `v3` rules apply to shipped code only, because `_` is a PA runtime global the Node tooling does not have. Every non-`prefer-*` rule is on. Of the `prefer-*` rules only `prefer-get`, `prefer-includes`, and `prefer-startswith` are kept, since there the lodash method stands in for a post-ES5 feature Chrome 40 lacks; the other fourteen are off as style preferences over ES5 equivalents. ESLint is held at **9.x**: `eslint-plugin-lodash` calls `context.getSourceCode`, which ESLint 10 removed. `eslint-plugin-es-x` is held at 9.x for the same reason (its 10.x needs ESLint >= 10.6). Dependabot ignores major bumps of `eslint`, `@eslint/js`, and
+The `eslint-plugin-lodash` `v3` rules apply to shipped code only, because `_` is a PA runtime global the Node tooling does not have. Every non-`prefer-*` rule is on, and every `prefer-*` rule is off as a style preference over a native equivalent. ESLint is held at **9.x**: `eslint-plugin-lodash` calls `context.getSourceCode`, which ESLint 10 removed. `eslint-plugin-es-x` is held at 9.x for the same reason (its 10.x needs ESLint >= 10.6). Dependabot ignores major bumps of `eslint`, `@eslint/js`, and
 `eslint-plugin-es-x` for that reason.
 
 ## Comments
