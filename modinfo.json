@@ -9,6 +9,7 @@
   "date": "2026-11-28",
   "signature": " ",
   "forum": "https://github.com/Quitch/Mod-Translations/discussions",
+  "github": "https://github.com/Quitch/Mod-Translations",
   "category": ["titans", "classic", "ui"],
   "icon": "https://raw.githubusercontent.com/Quitch/Mod-Translations/develop/images/icon.png",
   "priority": 50,
