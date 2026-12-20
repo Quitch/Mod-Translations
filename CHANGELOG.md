@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- Add a link to the mod's GitHub repository in Community Mods
+
 ## v1.2.0 - 2026-11-28
 
 - A `root` option passed to `register` must now be a `coui://` URL. Any other value is refused with a console error
