@@ -14,7 +14,8 @@ without waiting for a game patch.
 
 Enable it alongside a mod that uses it. Your language is the one set in the game's
 Settings. If a mod has no file for your language, its text stays in English, as before.
-Mod Translations does nothing on its own.
+Mod Translations shows nothing of its own. Community Mods installs Mod Changelogs with it,
+which adds a changelogs tab to the main menu.
 
 ## For mod authors
 
@@ -127,6 +128,7 @@ See [docs/design.md](docs/design.md) for the mechanism and what it cannot do.
 
 - Planetary Annihilation: TITANS
 - Community Mods
+- Mod Changelogs, installed with this mod by Community Mods
 
 ## Licence
 
