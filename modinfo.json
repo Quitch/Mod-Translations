@@ -18,6 +18,5 @@
       "coui://ui/mods/com.pa.quitch.modtranslations/translations.js"
     ]
   },
-  "framework": true,
-  "dependencies": ["com.pa.quitch.mod-changelogs"]
+  "framework": true
 }
