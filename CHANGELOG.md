@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Unreleased
+
+- Requires Mod Changelogs, which Community Mods installs with this mod
+
 ## v1.2.1 - 2026-12-22
 
 - Add a link to the mod's GitHub repository in Community Mods

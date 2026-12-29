@@ -127,6 +127,7 @@ See [docs/design.md](docs/design.md) for the mechanism and what it cannot do.
 
 - Planetary Annihilation: TITANS
 - Community Mods
+- Mod Changelogs, installed with this mod by Community Mods
 
 ## Licence
 
