@@ -181,14 +181,7 @@ PA's log keeps only the first console argument:
 ## In-game verification
 
 Nothing here starts PA. A change to `translations.js` needs these checks, with a consumer
-mod enabled from `client_mods`.
-
-The DEV copy and the released copy are two mods to Community Mods, and both ship the same
-`translations.js`. Mod Changelogs, and any consumer that lists Mod Translations, bring in
-the released copy. To test the DEV copy alone, first take those `dependencies` entries out
-of your local `modinfo.json` files.
-
-The checks:
+mod enabled from `client_mods`:
 
 1. Set Settings → Language to a non-English locale (or set `localStorage.locale = '"de"'`
    over CDP). The consumer's text is translated **and** the game's own labels on the
