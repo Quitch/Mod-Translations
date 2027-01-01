@@ -2,10 +2,10 @@
 
 ## What this is
 
-Mod Translations is a client mod for Planetary Annihilation: TITANS that lets other mods
-ship their own translation files and have the game's stock `loc()` show them. It ships one
-plain JS file loaded by the game's embedded Chrome 40 from `global_mod_list` — no build
-step, only lint.
+Mod Translations is a client mod for Planetary Annihilation: TITANS that lets other client
+mods ship their own translation files and have the game's stock `loc()` show them. Server
+mods do not need it: the game merges their locale files itself. It ships one plain JS file
+loaded by the game's embedded Chrome 40 from `global_mod_list` — no build step, only lint.
 
 The base game install (a `media` folder under Steam's `.../Planetary Annihilation
 Titans/`) is not part of this repo and lives at a different path on every machine. If it
@@ -15,10 +15,10 @@ reference. Never edit anything there.
 
 ## Architecture
 
-[`docs/design.md`](docs/design.md) is the single design document: why a mod cannot ship
-translations on its own, the boot order that makes a `global_mod_list` script the right
-place, the file contract, the mod-wins override rule, the failure table, and what cannot
-be done from a client mod. Read it before changing anything.
+[`docs/design.md`](docs/design.md) is the single design document: why a client mod cannot
+ship translations on its own, the boot order that makes a `global_mod_list` script the
+right place, the file contract, the mod-wins override rule, the failure table, and what
+cannot be done from a client mod. Read it before changing anything.
 
 The facts that shape the code:
 
