@@ -128,8 +128,10 @@ A server mod ships its translations as the game does, with no script and no depe
   because the game mounts server mods when it connects to a server.
 - A player who joins gets the files from the host, so they need not have the mod.
 - Use only keys that the game does not have. If both have a key, the game's text can win.
-  To change one of the game's entries, ship a copy of the game's file that holds it, under
-  the same name, with your change. Compare the copy with the game's file after each patch.
+- To change one of the game's entries, ship a copy of the game's file that holds it, under
+  the same name, with your change. The game has some keys in more than one file of a
+  language, so search the whole folder and change each file that holds the key. Compare
+  your copies with the game's files after each patch.
 
 ## Requirements
 
