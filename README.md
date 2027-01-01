@@ -1,14 +1,16 @@
 # Mod Translations
 
-Planetary Annihilation loads its translations natively, from the game's own locale folder,
-before any mod script runs. A mod cannot add a file there without replacing one of the
-game's files. So no mod ships translations today. A mod's text is either English or
-whatever a past game patch happened to bundle for it.
+Planetary Annihilation loads its translations natively, from the game's own locale folders,
+before any mod script runs. A client mod cannot add a file there: the game then loads only
+the mod's files for that language, and the rest of the UI turns English. Without help, a
+client mod's text is either English or whatever a past game patch happened to bundle for it.
 
-Mod Translations is a client mod. It lets any mod ship its own translation files, and the
-game's stock `loc()` shows them. Where the mod's file and the game's tables both have an
-entry, the game shows the mod's text. So the community can correct a shipped translation
-without waiting for a game patch.
+Mod Translations is a client mod for other client mods. It lets them ship their own
+translation files, and the game's stock `loc()` shows them. Where the mod's file and the
+game's tables both have an entry, the game shows the mod's text. So the community can
+correct a shipped translation without waiting for a game patch.
+
+Server mods do not need it. See [Server mods](#server-mods).
 
 ## For players
 
@@ -16,7 +18,7 @@ Enable it alongside a mod that uses it. Your language is the one set in the game
 Settings. If a mod has no file for your language, its text stays in English, as before.
 Mod Translations does nothing on its own.
 
-## For mod authors
+## For client mod authors
 
 1. Put one JSON file per language at `ui/mods/<your mod id>/translations/<lang>.json`.
    `<lang>` is a folder name from the game's `ui/main/_i18n/locales/` (`de`, `fr`,
@@ -94,10 +96,9 @@ Mod Translations does nothing on its own.
    it with your mod. Give your mod a `priority` above 50. Community Mods loads mods in
    ascending `priority` order (the default is 100), and Mod Translations uses 50. With a
    lower or equal value, your global script can run before `window.ModTranslations`
-   exists, and your text stays in English. A server mod's global script always runs after
-   Mod Translations, so this does not apply to a server mod.
+   exists, and your text stays in English.
 
-### When two mods translate the same key
+### When two client mods translate the same key
 
 The last mod to register a key wins. Each `register` call writes its entries over whatever
 is already in the game's translation store. So a key that two mods both ship ends up with
@@ -106,22 +107,31 @@ order, which is how Community Mods sorts client mods: ascending `priority`. A mo
 higher `priority` number registers later and takes the key. The result's `replaced` count
 includes keys taken from other mods as well as from the game's tables.
 
-Server mods register after client mods. Community Mods appends the server mods' global
-scripts after every client mod's. So a server mod registers after every client mod,
-whatever its `priority`, and takes every key it shares with one. Between two server mods,
-the order is ascending `priority`, as for client mods.
-
 To make sure the game shows your text:
 
 - Give your mod a higher `priority` than the mod you need to beat. Community Mods orders
-  two mods on the same number, not you, so pick a distinct value. A client mod cannot
-  beat a server mod, whatever its `priority`.
+  two mods on the same number, not you, so pick a distinct value.
 - Only ship keys you mean to override. A shared key is usually a shared English string,
   such as a unit name. If both mods translate it the same way, the order does not matter.
   If they differ, the reading of the mod that registers later wins everywhere the key
   appears, including in the other mod's text.
 
 See [docs/design.md](docs/design.md) for the mechanism and what it cannot do.
+
+## Server mods
+
+A server mod ships its translations as the game does, with no script and no dependency:
+
+- Put one JSON file per language at `ui/main/_i18n/locales/<lang>/<your mod id>.json`, in
+  the shape shown above. The game adds its entries to its own tables.
+- The text shows from the lobby on and in the battle. The main menu does not have it,
+  because the game mounts server mods when it connects to a server.
+- A player who joins gets the files from the host, so they need not have the mod.
+- Use only keys that the game does not have. If both have a key, the game's text can win.
+- To change one of the game's entries, ship a copy of the game's file that holds it, under
+  the same name, with your change. The game has some keys in more than one file of a
+  language, so search the whole folder and change each file that holds the key. Compare
+  your copies with the game's files after each patch.
 
 ## Requirements
 

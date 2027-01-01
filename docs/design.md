@@ -1,15 +1,37 @@
 # Design
 
-## Why a mod cannot ship translations on its own
+## Why a client mod cannot ship translations on its own
 
 `loc("!LOC:text")` looks the English text up in i18next (`ui/main/shared/js/localization.js`).
 It returns the key when it finds nothing, so English always survives. The tables it looks
 in load **natively**, before any JS runs. The engine merges every `*.json` under
 `ui/main/_i18n/locales/<lang>/` into one flat map per language and hands it to i18next as
-`i18n_data.strings`. A client mod that ships a file at one of those paths shadows the
-same-named stock table wholesale, and takes the game's own strings with it. So the only
-translations a mod has are the ones a game patch happened to bundle for it, and nobody can
-correct those from outside.
+`i18n_data.strings`. A client mod that ships a file in one of those folders replaces the
+whole folder, whatever the file's name, and takes the game's own strings with it. So the
+only translations a client mod has are the ones a game patch happened to bundle for it, and
+nobody can correct those from outside.
+
+Observed 2027-01-01 on labs 124763 (CEF) with the game in zh-CN, as the number of entries
+in `i18n_data.strings["zh-CN"]`. Each mod shipped a file with a name the game does not
+use. The server mod also shipped a copy of one of the game's files, which adds no entries:
+
+| Mod                                  | Entries                         |
+| ------------------------------------ | ------------------------------- |
+| None                                 | 3,086                           |
+| Client mod in a folder, one entry    | 1                               |
+| Client mod as a zip, four entries    | 4                               |
+| Server mod as a zip, six new entries | 3,092 (host and joining player) |
+
+### Server mods do not need this mod
+
+The last row is why. The game adds a server mod's files to its own, on the host and on each
+player who joins, and rebuilds the tables when it mounts the server mods. So a server mod
+ships `ui/main/_i18n/locales/<lang>/<id>.json` and no script. Two limits:
+
+- The text is there from the lobby on, not in the main menu.
+- Of eight keys that the game also had, a file with a new name changed none. A copy of the
+  game's file under the same name did change its entries. Do not rely on either text
+  winning a key that two different files hold.
 
 ## Mechanism
 
@@ -63,14 +85,14 @@ that keeps the default. Consumers register from the same list, in the same ascen
 order. So the "last registration wins" rule across client mods follows `priority`
 directly.
 
-Server mods come after all of that. In `community-mods-manager.js`,
-`activeServerModScenes` collects the server mods' `global_mod_list` entries, and
-`activeServerModsUImodList` appends them after the client list with `_.union`. So a server
-mod's registration comes after every client mod's, whatever its `priority`, and a server
-mod's script always runs after this one, so it needs no `priority` above 50. Between server
-mods the order is ascending `priority`. `activeServerMods` calls
-`_.sortByOrder(mods, 'priority', 'desc')`, but PA's lodash 3.9.3 reads any truthy order as
-ascending (`'desc'` arrived in 3.10), so the sort is ascending despite its argument.
+A server mod has no need to register (see "Server mods do not need this mod"). One that
+does comes after all of that. In `community-mods-manager.js`, `activeServerModScenes`
+collects the server mods' `global_mod_list` entries, and `activeServerModsUImodList`
+appends them after the client list with `_.union`. So its registration comes after every
+client mod's, whatever its `priority`. Between server mods the order is ascending
+`priority`. `activeServerMods` calls `_.sortByOrder(mods, 'priority', 'desc')`, but PA's
+lodash 3.9.3 reads any truthy order as ascending (`'desc'` arrived in 3.10), so the sort
+is ascending despite its argument.
 
 ### Why synchronous
 
@@ -127,11 +149,10 @@ mod entry can mask a later improvement in the game's own table. So a consumer sh
 a list of its overrides and review it each release.
 
 Across mods, a later registration overwrites an earlier one for the same key. The order
-follows `priority`, with server mods after client mods (see "Boot order"). The same
-English key does not mean the same translation: two mods can translate a unit name
-differently. The text of the mod that registers later then shows everywhere the key
-appears, including in the other mod's text. The README tells authors how to set the
-order.
+follows `priority` (see "Boot order"). The same English key does not mean the same
+translation: two mods can translate a unit name differently. The text of the mod that
+registers later then shows everywhere the key appears, including in the other mod's text.
+The README tells authors how to set the order.
 
 ## Cost
 
