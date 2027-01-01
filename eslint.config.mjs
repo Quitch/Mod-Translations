@@ -11,8 +11,8 @@ export default defineConfig([
   {
     files: ["**/*.js"],
     languageOptions: {
-      // ES2026 is the newest edition PA's CEF (Chromium 150) runs in full, so later
-      // syntax fails to parse even where es-x has no rule for it.
+      // ES2026 is the newest edition PA's CEF (Chromium 150) runs in full. Decorators
+      // then fail to parse; `using` still parses, so es-x bans it below.
       ecmaVersion: 2026,
       parserOptions: {
         ecmaFeatures: {
